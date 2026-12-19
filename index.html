@@ -702,6 +702,7 @@ body.lowpower .ava.fr::after{animation:none}
 .crbar button{width:54px;height:54px;border-radius:50%;border:0;background:#26262b;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
 .crbar button .ico{width:26px;height:26px}
 .crbar .go{background:#457afe}
+.page{isolation:isolate}
 .flg{display:inline-grid;place-items:center;min-width:30px;height:22px;border-radius:6px;background:var(--surf);font-size:12px;font-weight:700;color:var(--accent)}
 .m .cmtb{display:flex;align-items:center;gap:6px;width:100%;margin-top:6px;padding:6px 0 0;border:0;border-top:1px solid #ffffff22;background:none;color:var(--accent);font-size:13px;font-weight:600;cursor:pointer;text-align:left}
 .m .cmtb .ico{width:18px;height:18px}
@@ -5109,6 +5110,7 @@ function openPeerProfile() {
   const u = peer, hv = $("#hAva"), r0 = (hv.firstElementChild || hv).getBoundingClientRect();
   let a, pg;
   const closeP = () => {
+    if (pageStack[pageStack.length - 1] !== pg) return;
     const r2 = (hv.firstElementChild || hv).getBoundingClientRect(), r1 = a.getBoundingClientRect();
     a.style.transition = "transform .36s cubic-bezier(.4,0,.2,1)";
     a.style.transform = `translate(${r2.left + r2.width / 2 - r1.left - r1.width / 2}px,${r2.top + r2.height / 2 - r1.top - r1.height / 2}px) scale(${r2.width / r1.width})`;
