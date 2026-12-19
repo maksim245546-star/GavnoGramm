@@ -6,7 +6,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="screen-orientation" content="portrait">
-<link rel="manifest" href='data:application/manifest+json,{"name":"GavnoGramm","short_name":"GavnoGramm","display":"standalone","orientation":"portrait","background_color":"#000000","theme_color":"#000000"}'>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#000000">
 <title>Мессенджер</title>
 <style>
@@ -555,7 +557,7 @@ radial-gradient(circle at 8px 9px,#ff4d5e 0 4px,transparent 5px),radial-gradient
 #garland::before{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:#2d6a4f88}
 @keyframes glow{from{filter:brightness(.7) saturate(.9)}to{filter:brightness(1.4) saturate(1.3)}}
 #sideTitle{background:linear-gradient(90deg,#fff,#9fd8ff 45%,#ffb3c7);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-top:8px}
-#sideTitle::after{content:"🎄";-webkit-text-fill-color:initial;margin-left:8px}
+#sideTitle::after{content:"";display:inline-block;width:22px;height:22px;margin-left:8px;vertical-align:-4px;background:#9fd8ff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/svg%3E") center/contain no-repeat}
 #nyBar{margin:0 14px 8px;padding:9px 14px;border-radius:14px;font-size:14px;background:linear-gradient(90deg,#e0405a44,#2fbf7144);animation:fadeUp .5s both}
 #fab{background:linear-gradient(135deg,#ff6b6b,#c0283c)!important;color:#fff!important;box-shadow:0 4px 18px #e0405a88!important;animation:fabp 2.4s infinite}
 @keyframes fabp{50%{transform:scale(1.07)}}
@@ -641,6 +643,76 @@ body:not(.light) .m:not(.mine){background:#17171c}
 #netStat{margin-top:6px}
 .gbtn svg{width:22px;height:22px;flex:none}
 </style>
+
+<style id="xstyle">
+/* --- рамки аватарок --- */
+.ava{position:relative;--fw:4px}
+.ava.tiny{--fw:2px}
+.ava.fr::after{content:"";position:absolute;inset:calc(var(--fw) * -1 - 1px);border-radius:50%;pointer-events:none;z-index:2;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - var(--fw)),#000 calc(100% - var(--fw) + .6px));mask:radial-gradient(farthest-side,transparent calc(100% - var(--fw)),#000 calc(100% - var(--fw) + .6px))}
+.ava.fr-red::after{background:linear-gradient(135deg,#ff6a6a,#c2101c);filter:drop-shadow(0 0 5px #ff3b3b99)}
+.ava.fr-yellow::after{background:conic-gradient(#ffe066,#ffb300,#fff3a8,#ffb300,#ffe066);filter:drop-shadow(0 0 5px #ffc10799)}
+.ava.fr-ice::after{background:conic-gradient(#f2fdff,#7fd6ff,#2f9bff,#c9f1ff,#f2fdff);filter:drop-shadow(0 0 6px #7fd6ffcc);animation:frSpin 6s linear infinite}
+.ava.fr-fire::after{background:conic-gradient(#ff2d00,#ff9100,#ffe000,#ff5a00,#ff2d00);filter:drop-shadow(0 0 7px #ff5a00cc);animation:frSpin 2.2s linear infinite,frFlick .9s ease-in-out infinite alternate}
+.ava.fr-rainbow::after{background:conic-gradient(#ff3b3b,#ffb300,#f5ff3b,#3bff6b,#3bd6ff,#5b5bff,#d63bff,#ff3b3b);animation:frSpin 3s linear infinite}
+@keyframes frSpin{to{transform:rotate(360deg)}}
+@keyframes frFlick{from{opacity:.85}to{opacity:1}}
+body.lowpower .ava.fr::after{animation:none}
+/* --- магазин --- */
+.shopbal{font-size:18px;font-weight:600;text-align:center;padding:14px 0 10px}
+.shopgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shopcard{background:var(--side);border-radius:18px;padding:10px 8px 12px;text-align:center;display:grid;gap:6px;justify-items:center}
+.shopcard b{display:block}
+.shopcard small{color:var(--mute);min-height:2.4em}
+.shopcard .ava{width:68px;height:68px;font-size:28px;margin:12px auto 10px}
+.shopcard .btn{width:100%;padding:10px 6px;font-size:14px}
+/* --- фон и видео-аватарка профиля --- */
+.prhead{position:relative}
+.prhead>*:not(.prbg){position:relative;z-index:1}
+.prhead>.prmore{position:absolute;z-index:5}
+.prhead>.pmenu{position:absolute;z-index:6}
+.prhead.hascover{min-height:260px;color:#fff}
+.prhead.hascover .muted,.prhead.hascover .pps{color:#ffffffd0}
+.prbg{position:absolute;inset:0;z-index:0;overflow:hidden;background-size:cover;background-position:center}
+.prbg video,.bgv{width:100%;height:100%;object-fit:cover;display:block}
+.prhead.hascover::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#0006,#0000 40%,#000a);pointer-events:none}
+.avv{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;z-index:1}
+.ava.hasvid{cursor:pointer}
+.prmore{right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:#00000040;color:#fff;font-size:24px;line-height:1;z-index:5;cursor:pointer}
+.pmenu{right:10px;top:54px;z-index:6;background:var(--side,#1f2d38);border-radius:14px;padding:6px;box-shadow:0 8px 24px #000a;min-width:220px;text-align:left;animation:pop .15s both}
+.pmenu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--text);padding:12px;border-radius:10px;font-size:15px;cursor:pointer}
+.pmenu button:active{background:var(--hover,#ffffff14)}
+.prhead{min-height:214px;transition:min-height .45s cubic-bezier(.2,.8,.2,1)}
+.prhead>.avcov{position:absolute;inset:0;z-index:0;overflow:hidden;background-size:cover;background-position:center;clip-path:circle(0 at 50% 90px);transition:clip-path .55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.prhead.exp>.avcov{clip-path:circle(170% at 50% 90px)}
+.prhead.exp{min-height:480px;display:flex!important;flex-direction:column;justify-content:flex-end;align-items:flex-start!important;text-align:left!important;padding:0 18px 18px!important;color:#fff}
+.prhead.exp .ava{position:absolute!important;visibility:hidden;top:0;left:0}
+.prhead.exp::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#0008,#0000 32%,#000b);pointer-events:none}
+.prhead.exp .prbg{opacity:0}
+.prhead.exp .muted,.prhead.exp .pps{color:#ffffffd0}
+.pp .prhead.exp{margin:-56px -14px 0;width:calc(100% + 28px)}
+.prhead>.avsnd{display:none;position:absolute;z-index:6;top:12px;right:60px;border:0;border-radius:20px;padding:8px 14px;background:#0009;color:#fff;font-size:13px;font-weight:600;cursor:pointer;align-items:center;gap:6px}
+.prhead.exp>.avsnd{display:flex}
+.prhead>.avsnd .ico{width:18px;height:18px}
+.cropper{position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none}
+.crstage{position:relative;flex:1;overflow:hidden;touch-action:none}
+.crmedia{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none!important;max-height:none!important;pointer-events:none;user-select:none}
+.crmask{position:absolute;border-radius:50%;box-shadow:0 0 0 300vmax #000b;border:2px solid #fffd;pointer-events:none}
+.crbar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px calc(14px + env(safe-area-inset-bottom));gap:12px;background:#000}
+.crbar .crh{flex:1;text-align:center;color:#ffffffb0;font-size:13px}
+.crbar button{width:54px;height:54px;border-radius:50%;border:0;background:#26262b;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.crbar button .ico{width:26px;height:26px}
+.crbar .go{background:#457afe}
+.flg{display:inline-grid;place-items:center;min-width:30px;height:22px;border-radius:6px;background:var(--surf);font-size:12px;font-weight:700;color:var(--accent)}
+.m .cmtb{display:flex;align-items:center;gap:6px;width:100%;margin-top:6px;padding:6px 0 0;border:0;border-top:1px solid #ffffff22;background:none;color:var(--accent);font-size:13px;font-weight:600;cursor:pointer;text-align:left}
+.m .cmtb .ico{width:18px;height:18px}
+.ico.st{fill:#ffc94a;stroke:#ffc94a;width:1em;height:1em;vertical-align:-.13em;margin:0 .12em}
+#lockPad button .ico{width:26px;height:26px}
+.cbtns button .ico{width:28px;height:28px}
+/* --- поле ввода и клавиатура --- */
+#app{position:relative;top:0;transition:height .3s cubic-bezier(.22,1,.36,1),top .3s cubic-bezier(.22,1,.36,1)}
+#bar .pill{transition:box-shadow .25s,transform .25s}
+#bar:focus-within .pill{box-shadow:0 0 0 1.5px var(--accent,#5eb5f7) inset,0 4px 18px #0006;transform:translateY(-1px)}
+</style>
 </head>
 <body>
 <canvas id="bg"></canvas>
@@ -660,7 +732,7 @@ body:not(.light) .m:not(.mine){background:#17171c}
       <div class="hidden">
       <h1 class="c">Номер телефона</h1>
       <p class="muted c">Проверьте код страны и введите свой номер телефона и почту. Код подтверждения придёт на почту.</p>
-      <fieldset class="ff"><legend>Страна</legend><div class="ctry" id="ctryBtn"><span id="ctryFlag">🇷🇺</span><span id="ctryName">Россия</span><span class="chev">›</span></div></fieldset>
+      <fieldset class="ff"><legend>Страна</legend><div class="ctry" id="ctryBtn"><span id="ctryFlag" class="flg">RU</span><span id="ctryName">Россия</span><span class="chev">›</span></div></fieldset>
       <fieldset class="ff"><legend>Номер телефона</legend><div class="phrow"><span id="ctryCode">+7</span><i></i><input id="phone" type="tel" placeholder="900 000 00 00" autocomplete="tel-national"></div></fieldset>
       <label class="chk"><input type="checkbox" id="syncChk" checked><span>Синхронизировать контакты</span></label>
       <fieldset class="ff"><legend>Почта</legend><input id="email" type="email" placeholder="name@example.com" autocomplete="email"></fieldset>
@@ -871,11 +943,13 @@ body:not(.light) .m:not(.mine){background:#17171c}
       <p class="hint" style="text-align:center">Мессенджер · локальная сборка</p>
     </div>
     <div class="view sc hidden" id="vProfile">
-      <div class="center" style="padding-top:16px"><div id="prAva"></div><b id="prName" style="display:block;margin-top:8px;font-size:18px"></b><div class="muted">в сети</div></div>
+      <div class="center prhead" id="prHead" style="padding-top:16px"><button class="prmore" id="prMore" title="Ещё">⋮</button><div id="prAva"></div><b id="prName" style="display:block;margin-top:8px;font-size:18px"></b><div class="muted">в сети</div></div>
+      <input type="file" id="prFile" accept="image/*,video/*" hidden>
       <div class="acts">
         <button id="prPhoto"><span class="ic" id="icoCam"></span>Выбрать фото</button>
         <button id="prEdit"><span class="ic" id="icoPen"></span>Изменить</button>
         <button id="prSet"><span class="ic" id="icoGear"></span>Настройки</button>
+        <button id="prShop"><span class="ic">🛍</span>Магазин</button>
         <button id="prGift"><span class="ic">🎁</span>Себе</button>
       </div>
       <div class="block" id="prInfo"></div>
@@ -946,7 +1020,7 @@ body:not(.light) .m:not(.mine){background:#17171c}
 </div>
 
 <canvas id="snow"></canvas>
-<div id="rot"><div>📵<br>Поверните телефон вертикально</div></div>
+<div id="rot"><div><svg class="ico" style="width:56px;height:56px" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M4 4l16 16"/></svg><br>Поверните телефон вертикально</div></div>
 <div id="call" class="hidden"><div class="cwrap"><div id="cAva"></div><h2 id="cName"></h2><p id="cSt"></p></div>
 <div class="cbtns"><button id="cMute">🎤</button><button id="cOk" class="ok">✓</button><button id="cEnd" class="no">✕</button></div><audio id="cAudio" autoplay playsinline></audio></div>
 <div id="splash"><div class="sp-logo"><svg class="sp-plane" viewBox="0 0 24 24"><path d="M22 2 2.5 10.2l7.3 2.9 2.4 7.4 3.1-4.6 4.9 3.6z"/></svg></div>
@@ -1449,7 +1523,7 @@ function checkIncoming() {
     if (!msgReady || m.from === me.id || m.deleted) return;
     if (document.hidden && notifyOn() && "Notification" in window && Notification.permission === "granted") {
       const s = userById(m.from);
-      try { new Notification(s ? dname(s) : "Новое сообщение", {body: m.gift ? "🎁 Подарок " + m.gift : m.voice ? "🎤 Голосовое сообщение" : m.text}); } catch {}
+      try { new Notification(s ? dname(s) : "Новое сообщение", {body: m.gift ? "Подарок " + m.gift : m.voice ? "Голосовое сообщение" : m.text}); } catch {}
     }
   });
 }
@@ -1589,7 +1663,7 @@ function photoSheet(cb) {
       e.target.value = "";
       if (!f) return;
       close();
-      try { cb(await readPhoto(f)); } catch (err) { toast(err.message); }
+      try { const r = await openCropper(f); if (r && r.data) cb(r.data); } catch (err) { toast(err.message); }
     };
     r.append(inp);
     return r;
@@ -1654,7 +1728,7 @@ function openPage(title, build, right) {
 }
 
 /* --- выбор страны и номер --- */
-const COUNTRIES = [["🇷🇺","Россия","7"],["🇰🇿","Казахстан","7"],["🇧🇾","Беларусь","375"],["🇺🇦","Украина","380"],["🇺🇿","Узбекистан","998"],["🇰🇬","Киргизия","996"],["🇦🇲","Армения","374"],["🇦🇿","Азербайджан","994"],["🇬🇪","Грузия","995"],["🇲🇩","Молдова","373"],["🇹🇯","Таджикистан","992"],["🇹🇲","Туркменистан","993"],["🇹🇷","Турция","90"],["🇩🇪","Германия","49"],["🇬🇧","Великобритания","44"],["🇫🇷","Франция","33"],["🇪🇸","Испания","34"],["🇮🇹","Италия","39"],["🇵🇱","Польша","48"],["🇺🇸","США","1"],["🇨🇦","Канада","1"],["🇨🇳","Китай","86"],["🇮🇳","Индия","91"],["🇯🇵","Япония","81"],["🇦🇪","ОАЭ","971"],["🇮🇱","Израиль","972"],["🇪🇬","Египет","20"],["🇧🇷","Бразилия","55"],["🇱🇻","Латвия","371"],["🇱🇹","Литва","370"],["🇪🇪","Эстония","372"],["🇫🇮","Финляндия","358"],["🇨🇿","Чехия","420"]];
+const COUNTRIES = [["RU","Россия","7"],["KZ","Казахстан","7"],["BY","Беларусь","375"],["UA","Украина","380"],["UZ","Узбекистан","998"],["KG","Киргизия","996"],["AM","Армения","374"],["AZ","Азербайджан","994"],["GE","Грузия","995"],["MD","Молдова","373"],["TJ","Таджикистан","992"],["TM","Туркменистан","993"],["TR","Турция","90"],["DE","Германия","49"],["GB","Великобритания","44"],["FR","Франция","33"],["ES","Испания","34"],["IT","Италия","39"],["PL","Польша","48"],["US","США","1"],["CA","Канада","1"],["CN","Китай","86"],["IN","Индия","91"],["JP","Япония","81"],["AE","ОАЭ","971"],["IL","Израиль","972"],["EG","Египет","20"],["BR","Бразилия","55"],["LV","Латвия","371"],["LT","Литва","370"],["EE","Эстония","372"],["FI","Финляндия","358"],["CZ","Чехия","420"]];
 let country = COUNTRIES[0];
 function setCountry(c) {
   country = c;
@@ -1783,6 +1857,7 @@ function openAccount() {
         u.name = (first.value.trim() + " " + last.value.trim()).trim().slice(0, 64);
         u.bio = bio.value.trim().slice(0, BIO);
         u.color = color;
+        if (u.photo !== photo) u.avKind = null;
         u.photo = photo;
         if (isOwner(u)) { u.anonNum = anon.value.trim().slice(0, 16); u.verified = ver.checked; }
       });
@@ -1999,9 +2074,31 @@ function startCreate(kind) {
     pg.append(fab);
   });
 }
+function openLinkPicker(d, done) {
+  openPage("Обсуждение", (body, pg) => {
+    const mine = getGroups().filter(g => g.kind === "group" && g.owner === me.id && (!g.linkedChannel || g.linkedChannel === d.id));
+    const box = mk("div", "group");
+    const opts = [{id: "", t: "Без обсуждения", s: "Комментировать записи нельзя"}, {id: "__new", t: "Создать новую группу", s: "Подписчики смогут комментировать записи"},
+      ...mine.map(g => ({id: g.id, t: g.title, s: "Ваша группа"}))];
+    const rows = opts.map(o => {
+      const r = mk("div", "prow"), dd = mk("div"), rad = mk("span", "radio");
+      dd.append(mk("b", "", o.t), mk("small", "", o.s));
+      r.append(dd, rad);
+      r.onclick = () => { d.linked = o.id; sync(); };
+      box.append(r);
+      return {o, rad};
+    });
+    const sync = () => rows.forEach(x => x.rad.classList.toggle("on", x.o.id === (d.linked || "")));
+    sync();
+    body.append(mk("p", "muted", "Выберите группу: подписчики канала смогут обсуждать в ней записи. Под каждой записью появится кнопка комментариев."), box);
+    const fab = mk("button", "pfab", "✓");
+    fab.onclick = done;
+    pg.append(fab);
+  });
+}
 function openChanEdit() {
   const g0 = peer;
-  const d = {id: g0.id, pub: !!g0.public, slug: g0.slug || "", photo: g0.photo || ""};
+  const d = {id: g0.id, pub: !!g0.public, slug: g0.slug || "", photo: g0.photo || "", linked: g0.linked || ""};
   openPage(g0.kind === "channel" ? "Изменить канал" : "Изменить группу", (body, pg) => {
     const name = inputEl(g0.title, "", 40), desc = inputEl(g0.desc, "", 120);
     body.append(cameraLabel(p => { d.photo = p; }, d.photo), ffield(g0.kind === "channel" ? "Название канала" : "Название группы", name), mk("div"), ffield("Описание", desc));
@@ -2010,9 +2107,12 @@ function openChanEdit() {
       const row = prow("Тип канала и ссылка", "", () => openChannelType(d, dd => { d.pub = dd.pub; d.slug = dd.slug; closePage(); pg.onShow(); }));
       const g = mk("div", "group");
       g.append(row);
-      pg.onShow = () => { row.querySelector("small").textContent = (d.pub ? "Публичный · @" + d.slug : "Частный"); };
+      const linkTxt = () => d.linked === "__new" ? "Новая группа" : d.linked ? ((getGroups().find(x => x.id === d.linked) || {}).title || "Группа") : "Не привязано";
+      const lrow = prow("Обсуждение", "", () => openLinkPicker(d, () => { closePage(); pg.onShow(); }));
+      g.append(lrow);
+      pg.onShow = () => { row.querySelector("small").textContent = (d.pub ? "Публичный · @" + d.slug : "Частный"); lrow.querySelector("small").textContent = linkTxt(); };
       pg.onShow();
-      body.append(g);
+      body.append(g, mk("p", "hint", "К каналу можно привязать группу: подписчики смогут комментировать записи."));
     }
     pg.save = () => {
       const t = name.value.trim();
@@ -2020,7 +2120,18 @@ function openChanEdit() {
       const gs = getGroups();
       const g = gs.find(x => x.id === g0.id);
       g.title = t; g.desc = desc.value.trim(); g.photo = d.photo;
-      if (g.kind === "channel") { g.public = d.pub; g.slug = d.pub ? d.slug : ""; }
+      if (g.kind === "channel") {
+        g.public = d.pub; g.slug = d.pub ? d.slug : "";
+        const oldL = g.linked || "";
+        let nl = d.linked || "";
+        if (nl === "__new") {
+          const ng = {id: newId(), kind: "group", title: (t + " — обсуждение").slice(0, 40), owner: me.id, members: [me.id], desc: "", photo: "", public: false, slug: "",
+                      color: COLORS[Math.floor(Math.random() * COLORS.length)], created: Date.now(), linkedChannel: g.id};
+          gs.push(ng); nl = ng.id;
+        }
+        if (oldL && oldL !== nl) { const og = gs.find(x => x.id === oldL); if (og) delete og.linkedChannel; }
+        if (nl) { const lg = gs.find(x => x.id === nl); if (lg) lg.linkedChannel = g.id; g.linked = nl; } else delete g.linked;
+      }
       store.set("groups", gs);
       closePage(); updateHead(); renderList(); savedAnim();
     };
@@ -2111,7 +2222,7 @@ function openPremium() {
       featRow("✍️", "#3a9bdc", "Длинное «О себе»", "До 140 символов вместо 70"),
       featRow("🎁", "#e8a33d", "Скидка 20% на подарки", "В магазине подарков"),
       featRow("🎨", "#ee7aae", "Эксклюзивные цвета", "6 дополнительных цветов аватарки"),
-      featRow("😎", "#26b5c2", "Эмодзи-статус", "Смайлик рядом с именем"));
+      featRow("😊", "#26b5c2", "Эмодзи-статус", "Смайлик рядом с именем"));
     body.append(feats);
     if (me.premium) {
       body.append(mk("div", "acc", "Эмодзи-статус"));
@@ -2261,7 +2372,16 @@ const inConvo = (m, p) => p.kind ? m.to === p.id : between(m, me.id, p.id);
 const fmtPhone = d => /^7\d{10}$/.test(d) ? "+7 (" + d.slice(1, 4) + ") " + d.slice(4, 7) + "-" + d.slice(7, 9) + "-" + d.slice(9) : "+" + d;
 const phoneShown = u => u.anon && isOwner(u) ? (u.anonNum || "88888888")
   : (u.id !== (me && me.id) && u.priv && u.priv.phone === "none") || !u.phone ? "номер скрыт" : fmtPhone(u.phone);
-const starsOf = u => u.stars ?? 1000000;
+const starsOf = u => u.stars ?? 1000;
+const FRAMES = [
+  {id: "ice", name: "Ледяная", price: 250, sub: "Морозное сияние"},
+  {id: "red", name: "Красная", price: 150, sub: "Яркий красный ободок"},
+  {id: "yellow", name: "Жёлтая", price: 150, sub: "Золотистый ободок"},
+  {id: "fire", name: "Огонь", price: 500, sub: "Пылающая анимация"},
+  {id: "rainbow", name: "Радуга", price: 800, sub: "Переливающиеся цвета"},
+];
+const FRAME_IDS = Object.fromEntries(FRAMES.map(f => [f.id, f]));
+const ownedFrames = u => Array.isArray(u.frames) ? u.frames : Object.values(u.frames || {});
 const ghostRead = new Set();
 const ownerId = () => store.get("owner", null);
 const isOwner = u => !!u && u.id === ownerId();
@@ -2286,7 +2406,7 @@ function burst(emoji) {
   big.className = "big";
   big.textContent = emoji;
   fx.append(big);
-  const bits = ["✨", "⭐", "💫", emoji];
+  const bits = [emoji];
   for (let i = 0; i < 22; i++) {
     const s = document.createElement("span");
     const ang = Math.random() * Math.PI * 2, dist = 90 + Math.random() * 170;
@@ -2328,6 +2448,7 @@ const between = (m, a, b) => (m.from === a && m.to === b) || (m.from === b && m.
 function ava(u, cls) {
   const d = document.createElement("div");
   d.className = "ava " + (cls || "") + (u.premium ? " prem" : "");
+  if (!u.self && u.frame && FRAME_IDS[u.frame]) d.classList.add("fr", "fr-" + u.frame);
   if (u.self) { d.style.background = "linear-gradient(135deg,#6cc0ff,#3a8fd9)"; d.innerHTML = BOOKMARK; return d; }
   d.style.background = ucolor(u);
   d.style.backgroundImage = "linear-gradient(160deg,#ffffff40,#00000026)";
@@ -2552,6 +2673,7 @@ function renderMe() {
   renderProfile();
   renderPTab();
   $("#sAva").replaceChildren(ava(me, "big"));
+  decorateProfile(me, null, $("#sAva").firstChild);
   $("#sName").replaceChildren(nameNode(me));
   $("#sSub").textContent = me.username ? "@" + me.username : "";
   $("#navAva").replaceChildren(ava(me, "tiny"));
@@ -2687,7 +2809,7 @@ function sendGift(g) {
   store.set("msgs", msgs);
   $("#gModal").classList.add("hidden");
   renderMe(); renderChat(true); renderList();
-  toast(giftTo.id === me.id ? "Подарок в вашем профиле 🎁" : "Подарок отправлен 🎁");
+  toast(giftTo.id === me.id ? "Подарок в вашем профиле" : "Подарок отправлен");
   burst(g[0]);
   return true;
 }
@@ -2730,6 +2852,7 @@ function createGroup() {
 
 function renderProfile() {
   $("#prAva").replaceChildren(ava(me, "big"));
+  decorateProfile(me, $("#prHead"), $("#prAva").firstChild);
   $("#prName").replaceChildren(nameNode(me));
   const rows = [[me.username ? "@" + me.username : "Не задано", "Логин"]];
   if (me.bio) rows.push([me.bio, "О себе"]);
@@ -2889,11 +3012,13 @@ function item(r) {
 }
 
 /* ---------- Переписка ---------- */
-function openChat(u) {
+let thread = null;
+function openChat(u, th) {
   stopRec(false);
   sendTyping(false);
   setReply(null);
   peer = u;
+  thread = th || null;
   selMsg = null;
   if (editId) { editId = null; $("#text").value = ""; setSendMode(false); }
   $("#app").classList.add("open");
@@ -2922,7 +3047,13 @@ function updateHead() {
     $("#hStat").textContent = txt;
     $("#hStat").className = on ? "on" : "";
   }
-  const tt = typingText(peer);
+  if (thread) {
+    const tc = getGroups().find(x => x.id === thread.ch);
+    $("#hName").replaceChildren("Комментарии");
+    $("#hStat").textContent = tc ? tc.title : "";
+    $("#hStat").className = "";
+  }
+  const tt = thread ? "" : typingText(peer);
   if (tt) { $("#hStat").replaceChildren(typingNode(tt)); $("#hStat").className = "on"; }
   const viewer = peer.kind === "channel" && peer.owner !== me.id;
   $("#bar").classList.toggle("hidden", viewer);
@@ -2943,7 +3074,7 @@ function markRead() {
   let changed = false;
   msgs.forEach(m => {
     if (peer.kind) {
-      if (m.to !== peer.id || m.from === me.id || (m.readBy || []).includes(me.id)) return;
+      if (m.to !== peer.id || !peer.members.includes(me.id) || m.from === me.id || (m.readBy || []).includes(me.id)) return;
       if (ghostOn(me)) ghostRead.add(m.id); else { (m.readBy = m.readBy || []).push(me.id); changed = true; }
     } else if (m.from === peer.id && m.to === me.id && !m.read) {
       if (ghostOn(me)) ghostRead.add(m.id); else { m.read = true; changed = true; }
@@ -2967,14 +3098,17 @@ function renderChat(force) {
   const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
   const prev = box.scrollTop;
   box.replaceChildren();
-  if (peer.kind) box.append(mk("div", "svc", peer.owner === me.id
+  if (thread) {
+    const pm = getMsgs().find(x => x.id === thread.post);
+    box.append(mk("div", "svc", "Запись: " + String(pm ? (pm.text || (pm.voice ? "Голосовое сообщение" : "")) : "").slice(0, 120)));
+  } else if (peer.kind) box.append(mk("div", "svc", peer.owner === me.id
     ? "Вы создали " + (peer.kind === "channel" ? "канал" : "группу") + " «" + peer.title + "»"
     : (peer.kind === "channel" ? "Вы подписаны на канал" : "Вы в группе") + " «" + peer.title + "»"));
-  const list = getMsgs().filter(m => inConvo(m, peer) && vis(m));
+  const list = getMsgs().filter(m => inConvo(m, peer) && vis(m) && (!thread || m.post === thread.post));
   if (!list.length) {
     const h = document.createElement("div");
     h.className = "hint";
-    h.textContent = peer.self ? "Здесь можно хранить заметки и дарить подарки себе. Нажмите 🎁."
+    h.textContent = thread ? "Комментариев пока нет. Напишите первым." : peer.self ? "Здесь можно хранить заметки и дарить подарки себе. Нажмите на значок подарка."
       : peer.kind === "channel" && peer.owner !== me.id ? "В канале пока нет записей."
       : (peer.bio ? "О себе: " + peer.bio + ". " : "") + "Сообщений пока нет. Напишите первым.";
     box.append(h);
@@ -3012,7 +3146,7 @@ function renderChat(force) {
       const gm = gemEl(m.gift);
       const gl = document.createElement("div");
       gl.className = "gl";
-      gl.textContent = "Подарок «" + m.giftName + "»" + (mine ? "" : " от " + dname(sender)) + (m.exchanged ? " · обменян на ⭐" : "");
+      gl.textContent = "Подарок «" + m.giftName + "»" + (mine ? "" : " от " + dname(sender)) + (m.exchanged ? " · обменян на звёзды" : "");
       el.append(gm, gl);
     } else if (m.voice) el.append(voiceNode(m));
     else { tx.textContent = m.text; el.append(tx); }
@@ -3031,6 +3165,14 @@ function renderChat(force) {
       meta.append(k);
     }
     el.append(meta);
+    if (peer.kind === "channel" && peer.linked && getGroups().some(g => g.id === peer.linked)) {
+      const n = getMsgs().filter(x => x.to === peer.linked && x.post === m.id && !x.deleted).length;
+      const cb = mk("button", "cmtb");
+      cb.innerHTML = svg(ICO["💬"]);
+      cb.append(" " + (n ? plural(n, ["комментарий", "комментария", "комментариев"]) : "Комментировать"));
+      cb.onclick = e => { e.stopPropagation(); const lg = getGroups().find(g => g.id === peer.linked); if (lg) openChat(lg, {ch: peer.id, post: m.id}); };
+      el.append(cb);
+    }
     if (selMsg === m.id) {
       const act = document.createElement("div");
       act.className = "act";
@@ -3065,6 +3207,13 @@ function renderChat(force) {
   paintVoices();
 }
 
+function threadExtra() {
+  if (!thread) return {};
+  const pm = getMsgs().find(x => x.id === thread.post), ch = getGroups().find(g => g.id === thread.ch);
+  const o = {post: thread.post};
+  if (!replyTo) o.reply = {id: thread.post, name: ch ? ch.title : "Канал", ext: 1, text: String(pm ? (pm.text || (pm.voice ? "Голосовое сообщение" : "Запись")) : "Запись").slice(0, 120)};
+  return o;
+}
 function send() {
   const input = $("#text");
   setTimeout(syncComposer);
@@ -3078,7 +3227,7 @@ function send() {
     editId = null;
     setSendMode(false);
     input.value = "";
-    toast("Изменено ✓");
+    toast("Изменено");
     renderChat();
     renderList();
     return;
@@ -3086,7 +3235,7 @@ function send() {
   const msgs = getMsgs();
   const dm = denyMsg(peer, false);
   if (dm) { toast(dm); return; }
-  msgs.push({id: newId(), from: me.id, to: peer.id, text, ts: Date.now(), read: peer.id === me.id, ...(replyTo ? {reply: replyTo} : {})});
+  msgs.push({id: newId(), from: me.id, to: peer.id, text, ts: Date.now(), read: peer.id === me.id, ...(replyTo ? {reply: replyTo} : {}), ...threadExtra()});
   store.set("msgs", msgs);
   input.value = "";
   setReply(null);
@@ -3164,6 +3313,7 @@ function saveProfile() {
   u.username = un;
   u.birth = $("#pBirth").value;
   u.color = pColor;
+  if (u.photo !== pPhoto) u.avKind = null;
   u.photo = pPhoto;
   if (isOwner(me)) { u.verified = $("#pVer").checked; u.anonNum = $("#pAnon").value.trim().slice(0, 16); }
   store.set("users", users);
@@ -3226,7 +3376,7 @@ document.querySelectorAll(".filebtn input").forEach(inp => inp.onchange = async 
   try {
     const data = await readPhoto(f);
     if (mode === "modal") { pPhoto = data; paintProfile(); }
-    else { patchMe(u => { u.photo = data; }); renderMe(); renderList(); savedAnim("Фото обновлено"); }
+    else { patchMe(u => { u.avKind = null; u.photo = data; }); renderMe(); renderList(); savedAnim("Фото обновлено"); }
   } catch (err) { toast(err.message); }
 });
 function emojiAvatar(e) {
@@ -3364,7 +3514,7 @@ $("#regPhoto").onclick = () => photoSheet(p => {
   const sv = $("#regPhoto svg");
   if (sv) sv.style.display = p ? "none" : "";
 });
-$("#prPhoto").onclick = () => photoSheet(p => { patchMe(u => { u.photo = p; }); renderMe(); renderList(); savedAnim(p ? "Фото обновлено" : "Фото удалено"); });
+$("#prPhoto").onclick = () => photoSheet(p => { patchMe(u => { u.avKind = null; u.photo = p; }); renderMe(); renderList(); savedAnim(p ? "Фото обновлено" : "Фото удалено"); });
 $("#byNo").onclick = () => $("#buyModal").classList.add("hidden");
 $("#buyModal").onclick = e => { if (e.target.id === "buyModal") $("#buyModal").classList.add("hidden"); };
 $("#editChan").onclick = () => { $("#headMenu").classList.add("hidden"); openChanEdit(); };
@@ -3448,7 +3598,12 @@ $("#pSave").onclick = saveProfile;
 $("#pClose").onclick = closeProfile;
 $("#out").onclick = logout;
 $("#modal").onclick = e => { if (e.target.id === "modal") closeProfile(); };
-$("#back").onclick = () => { stopRec(false); sendTyping(false); setReply(null); vStop(true); paintVoices(); $("#app").classList.remove("open"); peer = null; renderList(); };
+$("#back").onclick = () => {
+  stopRec(false); sendTyping(false); setReply(null); vStop(true); paintVoices();
+  if (thread) { const c = getGroups().find(g => g.id === thread.ch); if (c) return openChat(c); }
+  thread = null;
+  $("#app").classList.remove("open"); peer = null; renderList();
+};
 
 $("#fab").onclick = () => $("#plusMenu").classList.toggle("hidden");
 document.querySelectorAll("#plusMenu button").forEach(b => b.onclick = () => {
@@ -3478,7 +3633,7 @@ document.querySelectorAll(".tog").forEach(r => r.onclick = () => {
   patchMe(u => { u[k] = !u[k]; });
   if (k === "ghost") ghostRead.clear();
   beat(); renderMe(); updateHead(); renderList(); renderChat();
-  toast("Сохранено ✓");
+  toast("Сохранено");
 });
 
 function showNet() {
@@ -3526,6 +3681,7 @@ function resetProfile() {
   patchMe(u => {
     u.name = ((FB_ON && fb.email ? fb.email : u.email || "user").split("@")[0]).replace(/[^a-z0-9_]/gi, "").slice(0, 20) || "user";
     u.username = ""; u.bio = ""; u.birth = ""; u.photo = ""; u.color = "#3fd9c3"; u.stars = 0;
+    u.frames = null; u.frame = null; u.avKind = null; u.bgKind = null;
     u.premium = false; u.estatus = ""; u.verified = false; u.anon = false; u.anonNum = ""; u.ghost = false; u.seeDeleted = false;
     u.light = false; u.priv = {}; u.blocked = [];
   });
@@ -3582,7 +3738,7 @@ const vpos = () => vp.playing ? vp.off + (getCtx().currentTime - vp.t0) : vp.off
 function paintVoices() {
   document.querySelectorAll(".voice").forEach(v => {
     const on = v.dataset.id === playId, dur = +v.dataset.dur || 1, pos = on ? Math.min(dur, vpos()) : 0;
-    v.querySelector("button").textContent = on && vp.playing ? "❚❚" : "▶";
+    const pb = v.querySelector("button"), pk = on && vp.playing ? "❚❚" : "▶"; if (pb.dataset.k !== pk) { pb.dataset.k = pk; pb.innerHTML = svg(ICO[pk]); }
     v.querySelector(".vbar i").style.width = (on ? pos / dur * 100 : 0) + "%";
     v.querySelector("small").textContent = mmss(on && vp.playing ? pos : dur);
   });
@@ -3598,7 +3754,7 @@ async function vLoad(m) {
   const buf = await new Promise((ok, no) => { const p = getCtx().decodeAudioData(ab, ok, no); if (p && p.catch) p.catch(no); });
   let pk = 0;
   for (let c = 0; c < buf.numberOfChannels; c++) { const d = buf.getChannelData(c); for (let i = 0; i < d.length; i += 5) { const x = Math.abs(d[i]); if (x > pk) pk = x; } }
-  vp.k = pk > 0.002 ? Math.min(10, 0.95 / pk) : 1;
+  vp.k = pk > 0.002 ? Math.min(3, 0.9 / pk) : 1;
   vp.id = m.id; vp.buf = buf; vp.off = 0;
   return buf;
 }
@@ -3622,7 +3778,7 @@ async function vToggle(m) {
 function voiceNode(m) {
   const v = mk("div", "voice");
   v.dataset.id = m.id; v.dataset.dur = m.dur || 1;
-  const b = mk("button", "", "▶"), line = mk("div", "vbar");
+  const b = mk("button"), line = mk("div", "vbar"); b.dataset.k = "▶"; b.innerHTML = svg(ICO["▶"]);
   line.append(mk("i"));
   v.append(b, line, mk("small", "", mmss(m.dur || 1)));
   v.onclick = e => e.stopPropagation();
@@ -3637,7 +3793,7 @@ function recUi(on) {
 function encodeWav(chunks, rate) {
   const n = chunks.reduce((a, c) => a + c.length, 0), all = new Float32Array(n);
   let o = 0; chunks.forEach(c => { all.set(c, o); o += c.length; });
-  const OR = 12000, ratio = rate / OR, len = Math.floor(n / ratio), out = new Int16Array(len);
+  const OR = 16000, ratio = rate / OR, len = Math.floor(n / ratio), out = new Int16Array(len);
   let pk = 0; for (let i = 0; i < n; i += 3) { const x = Math.abs(all[i]); if (x > pk) pk = x; }
   const k = pk > 0.002 ? Math.min(8, 0.92 / pk) : 1;
   for (let i = 0; i < len; i++) {
@@ -3660,18 +3816,42 @@ async function startRec() {
   if (dm) return toast(dm);
   recBusy = true;
   let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({audio: {channelCount: 1, noiseSuppression: true, autoGainControl: true}}); }
+  try { stream = await navigator.mediaDevices.getUserMedia({audio: {channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true}}); }
   catch { recBusy = false; return toast("Разрешите доступ к микрофону"); }
   vStop(false); playId = null;
-  const c = getCtx(), srcN = c.createMediaStreamSource(stream), proc = c.createScriptProcessor(4096, 1, 1), mute = c.createGain();
-  mute.gain.value = 0;
-  const r = rec = {stream, srcN, proc, mute, chunks: [], rate: c.sampleRate, to: peer, start: Date.now(), send: false, lvl: 0, stopped: false};
-  proc.onaudioprocess = e => {
-    if (r.stopped) return;
-    const d = e.inputBuffer.getChannelData(0); r.chunks.push(new Float32Array(d));
-    let m = 0; for (let i = 0; i < d.length; i += 8) { const x = Math.abs(d[i]); if (x > m) m = x; } r.lvl = m;
-  };
-  srcN.connect(proc); proc.connect(mute); mute.connect(c.destination);
+  const c = getCtx(), srcN = c.createMediaStreamSource(stream);
+  const r = rec = {stream, srcN, chunks: [], rate: c.sampleRate, to: peer, start: Date.now(), send: false, lvl: 0, peak: 0, stopped: false};
+  let mr = null;
+  /* Основной путь: MediaRecorder кодирует звук (Opus) вне основного потока, поэтому запись не рвётся и не шумит. */
+  if (window.MediaRecorder) {
+    try {
+      const mime = ["audio/webm;codecs=opus", "audio/mp4;codecs=mp4a.40.2", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"].find(t => MediaRecorder.isTypeSupported(t));
+      mr = new MediaRecorder(stream, {...(mime ? {mimeType: mime} : {}), audioBitsPerSecond: 40000});
+      r.mime = (mr.mimeType || mime || "audio/webm").split(";")[0];
+      r.an = c.createAnalyser(); r.an.fftSize = 512; r.buf = new Uint8Array(r.an.fftSize);
+      srcN.connect(r.an);
+      mr.ondataavailable = e => { if (e.data && e.data.size) r.chunks.push(e.data); };
+      r.mr = mr;
+      mr.start(500);
+      r.lv = setInterval(() => {
+        r.an.getByteTimeDomainData(r.buf);
+        let m = 0; for (let i = 0; i < r.buf.length; i++) { const x = Math.abs(r.buf[i] - 128) / 128; if (x > m) m = x; }
+        r.lvl = m; if (m > r.peak) r.peak = m;
+      }, 40);
+    } catch (e) { console.warn(e); mr = null; r.mr = null; try { r.an && srcN.disconnect(); } catch {} }
+  }
+  /* Запасной путь для старых браузеров без MediaRecorder */
+  if (!mr) {
+    const proc = c.createScriptProcessor(4096, 1, 1), mute = c.createGain();
+    mute.gain.value = 0;
+    r.proc = proc; r.mute = mute;
+    proc.onaudioprocess = e => {
+      if (r.stopped) return;
+      const d = e.inputBuffer.getChannelData(0); r.chunks.push(new Float32Array(d));
+      let m = 0; for (let i = 0; i < d.length; i += 8) { const x = Math.abs(d[i]); if (x > m) m = x; } r.lvl = m;
+    };
+    srcN.connect(proc); proc.connect(mute); mute.connect(c.destination);
+  }
   recBusy = false;
   $("#recTime").textContent = "0:00";
   recUi(true);
@@ -3684,12 +3864,28 @@ async function startRec() {
 }
 function stopRec(doSend) {
   const r = rec; if (!r) return;
-  r.stopped = true; rec = null; clearInterval(r.timer);
-  try { r.proc.disconnect(); r.srcN.disconnect(); r.mute.disconnect(); } catch {}
-  r.stream.getTracks().forEach(t => t.stop());
+  r.stopped = true; rec = null; clearInterval(r.timer); clearInterval(r.lv);
   recUi(false);
-  if (!doSend) return;
   const dur = Math.round((Date.now() - r.start) / 1000);
+  const cleanup = () => {
+    try { r.proc && r.proc.disconnect(); r.srcN.disconnect(); r.mute && r.mute.disconnect(); r.an && r.an.disconnect(); } catch {}
+    r.stream.getTracks().forEach(t => t.stop());
+  };
+  if (r.mr) {
+    r.mr.onstop = () => {
+      cleanup();
+      if (!doSend) return;
+      if (dur < 1) return toast("Слишком короткая запись");
+      if (r.peak < 0.003 || !r.chunks.length) return toast("Микрофон ничего не записал. Проверьте разрешение");
+      const fr = new FileReader();
+      fr.onload = () => sendVoice(r.to, fr.result, dur);
+      fr.readAsDataURL(new Blob(r.chunks, {type: r.mime}));
+    };
+    try { r.mr.stop(); } catch { cleanup(); }
+    return;
+  }
+  cleanup();
+  if (!doSend) return;
   if (dur < 1) return toast("Слишком короткая запись");
   const {blob, pk} = encodeWav(r.chunks, r.rate);
   if (pk < 0.002) return toast("Микрофон ничего не записал. Проверьте разрешение");
@@ -3700,7 +3896,7 @@ function stopRec(doSend) {
 function sendVoice(to, data, dur) {
   if (!VOICE_RE.test(data)) return toast("Этот формат записи не поддерживается");
   const msgs = getMsgs();
-  msgs.push({id: newId(), from: me.id, to: to.id, text: "", voice: data, dur, ts: Date.now(), read: to.id === me.id, ...(replyTo ? {reply: replyTo} : {})});
+  msgs.push({id: newId(), from: me.id, to: to.id, text: "", voice: data, dur, ts: Date.now(), read: to.id === me.id, ...(replyTo ? {reply: replyTo} : {}), ...threadExtra()});
   setReply(null);
   store.set("msgs", msgs);
   if (!net.up && !getMsgs().some(m => m.voice === data)) return toast("Нет места в памяти браузера");
@@ -3799,7 +3995,7 @@ function watchDm(cid) {
   return listen("dm/" + cid, v => { fb.conv[cid] = v || {}; emit("msgs"); });
 }
 function watchGroup(gid) {
-  return listen("groups/" + gid, v => { if (v) fb.groups[gid] = v; else delete fb.groups[gid]; emit("groups"); })
+  return listen("groups/" + gid, v => { if (v) fb.groups[gid] = v; else delete fb.groups[gid]; emit("groups"); if (v && v.linked && !fb.offs["groups/" + v.linked]) watchGroup(v.linked); })
     .then(() => listen("gmsg/" + gid, v => { fb.conv[gid] = v || {}; emit("msgs"); }));
 }
 
@@ -3822,7 +4018,7 @@ async function fbStart(fresh) {
   await Promise.all(jobs);
   await listen("userGroups/" + u, v => {
     const ids = Object.keys(v || {});
-    Object.keys(fb.groups).filter(id => !ids.includes(id)).forEach(id => {
+    Object.keys(fb.groups).filter(id => !ids.includes(id) && !ids.some(i => fb.groups[i] && fb.groups[i].linked === id)).forEach(id => {
       unlisten("groups/" + id); unlisten("gmsg/" + id);
       delete fb.groups[id]; delete fb.conv[id]; emit("groups"); emit("msgs");
     });
@@ -4587,19 +4783,46 @@ const ICO = {
   "😊": '<circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0M9 9.500h.01M15 9.500h.01"/>',
   "🎤": '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   "➤": '<path d="M12 19V5M6 11l6-6 6 6"/>',
+  "🛍": '<path d="M6 8h12l1 13H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  "🎞": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+  "✕": '<path d="M6 6l12 12M18 6 6 18"/>',
+  "✉": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  "🔇": '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16"/>',
+  "🔊": '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/>',
+  "▶": '<path d="M7 4.500v15l12-7.500z" fill="currentColor"/>',
+  "❚❚": '<path d="M8 5v14M16 5v14" stroke-width="3.500"/>',
+  "●": '<circle cx="12" cy="12" r="6" fill="currentColor"/>',
+  "⌫": '<path d="M21 5H9l-6 7 6 7h12z"/><path d="m12 9 6 6M18 9l-6 6"/>',
+  "🔈": '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="m16 9 5 6M21 9l-5 6"/>',
+  "❄": '<path d="M12 2v20M3.300 7l17.400 10M3.300 17 20.700 7M9 3.500l3 2.500 3-2.500M9 20.500l3-2.500 3 2.500"/>',
 };
-const NOICON = "#msgs,#emoji,.emo-av,.pv,.nm,#gGrid,.tick";
+ICO["⭐"] = ICO["★"];
+const STARSVG = "<svg class='ico st' viewBox='0 0 24 24'>" + ICO["★"] + "</svg>";
+const NOICON = "#msgs,#emoji,.emo-av,.pv,.nm,#gGrid,.tick,.ga,.estat,.avgrid,.sce,.gem,.gcm-em,#fx,.pempty";
+const normE = s => s.replace(/\uFE0F/g, "");
+let ICON_N = null;
 function iconify(root) {
   if (!root.querySelectorAll) return;
+  if (!ICON_N) { ICON_N = {}; for (const k in ICO) ICON_N[normE(k)] = ICO[k]; }
   [root, ...root.querySelectorAll("*")].forEach(el => {
     if (el.closest("svg") || el.closest(NOICON)) return;
-    if (!el.matches(".si,.ic,button,.filebtn")) return;
+    if (!el.matches(".si,.ic,button,.filebtn,.pbig,.prow>span:first-child")) return;
     const n = el.firstChild;
     if (!n || n.nodeType !== 3) return;
-    const text = n.textContent.trim();
-    if (ICO[text]) { n.remove(); el.insertAdjacentHTML("afterbegin", svg(ICO[text])); return; }
-    const k = Object.keys(ICO).find(k => k.length > 1 && text.startsWith(k + " "));
-    if (k) { n.textContent = " " + text.slice(k.length + 1); el.insertAdjacentHTML("afterbegin", svg(ICO[k])); }
+    const text = normE(n.textContent.trim());
+    if (ICON_N[text]) { n.remove(); el.insertAdjacentHTML("afterbegin", svg(ICON_N[text])); return; }
+    const k = Object.keys(ICON_N).find(k => text.startsWith(k + " "));
+    if (k) { n.textContent = " " + text.slice(k.length + 1); el.insertAdjacentHTML("afterbegin", svg(ICON_N[k])); }
+  });
+  /* звёзды в тексте превращаем в значок */
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n =>
+    /[★⭐]/.test(n.nodeValue) && n.parentElement && !n.parentElement.closest(NOICON + ",svg,script,style,textarea,input") ? 1 : 3});
+  const list = [];
+  while (w.nextNode()) list.push(w.currentNode);
+  list.forEach(n => {
+    const s = document.createElement("span");
+    s.innerHTML = n.nodeValue.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/[★⭐]/g, STARSVG);
+    n.replaceWith(...s.childNodes);
   });
 }
 new MutationObserver(list => list.forEach(m => {
@@ -4641,7 +4864,7 @@ function quoteNode(r) {
   q.onclick = e => {
     e.stopPropagation();
     const t = [...document.querySelectorAll("#msgs .m")].find(x => x.dataset.id === r.id);
-    if (!t) return toast("Сообщение удалено");
+    if (!t) return r.ext ? null : toast("Сообщение удалено");
     t.scrollIntoView({behavior: "smooth", block: "center"});
     t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash");
   };
@@ -4714,37 +4937,78 @@ function readTyping(users) {
 
 /* ===================== Клавиатура не закрывает поле ввода ===================== */
 (() => {
-  const app = $("#app"), vv = window.visualViewport;
+  const app = $("#app"), vv = window.visualViewport, vk = navigator.virtualKeyboard, msgs = $("#msgs");
   const touch = matchMedia("(pointer:coarse)").matches;
-  let full = innerHeight, width = innerWidth, guess = false, timer = 0;
+  const EASE = "cubic-bezier(.22,1,.36,1)", DUR = 300;
+  let full = innerHeight, width = innerWidth, guess = false, timer = 0, vkOn = false, vkTried = false, lastSet = 0, cur = "100%|0";
+  const savedKb = () => { try { return +localStorage.getItem("kbH") || 0; } catch { return 0; } };
+  const remember = h => { if (h > 120) { try { localStorage.setItem("kbH", String(Math.round(h))); } catch {} } };
+  /* пока поле «едет» вместе с клавиатурой, переписка остаётся прижатой к низу */
+  const stick = () => { const t0 = performance.now(); const tick = () => { msgs.scrollTop = msgs.scrollHeight; if (performance.now() - t0 < DUR + 60) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
+  /* высота и сдвиг ставятся один раз и плавно; если значения приходят потоком (iOS), анимация отключается, чтобы не отставать */
+  const setH = (target, off) => {
+    target = target || "100%"; off = off || 0;
+    const key = target + "|" + off;
+    if (cur === key) return;
+    cur = key;
+    const now = performance.now(), stream = now - lastSet < 90;
+    lastSet = now;
+    app.style.transition = stream ? "none" : "height " + DUR + "ms " + EASE + ",top " + DUR + "ms " + EASE;
+    app.style.height = target;
+    app.style.top = off + "px";
+    scrollTo(0, 0);
+    stick();
+  };
   function fit() {
+    if (vkOn) return;
     if (innerWidth !== width) { width = innerWidth; full = innerHeight; }
     const h = vv ? vv.height : innerHeight;
     full = Math.max(full, innerHeight, h);
-    let target = "";
-    if (full - h > 120) { target = h + "px"; guess = false; }       // телефон сам сообщил высоту
-    else if (guess) target = Math.round(full * .57) + "px";           // APK не сообщает: поднимаем сами
-    if (app.style.height === target) return;
-    app.style.height = target;
-    scrollTo(0, 0);
-    requestAnimationFrame(() => { const m = $("#msgs"); m.scrollTop = m.scrollHeight; });
+    const kb = full - h;
+    if (kb > 120) { guess = false; remember(kb); setH(h + "px", vv ? Math.max(0, Math.round(vv.offsetTop)) : 0); }          // телефон сам сообщил высоту
+    else if (guess) setH((full - (savedKb() || Math.round(full * .43))) + "px", 0);                                         // запомненная высота клавиатуры
+    else setH("100%", 0);
   }
-  if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", () => scrollTo(0, 0)); }
+  /* VirtualKeyboard API сообщает точную высоту и об открытии, и о закрытии свайпом вниз */
+  function onGeo() {
+    const h = Math.round(vk.boundingRect.height);
+    if (h > 80) vkOn = true;
+    if (!vkOn) return;
+    full = Math.max(full, innerHeight);
+    guess = false;
+    if (h > 80) remember(h);
+    setH(h > 80 ? (full - h) + "px" : "100%", 0);
+  }
+  function probeVk() {
+    if (!vk || vkTried || !touch) return;
+    vkTried = true;
+    try { vk.overlaysContent = true; } catch { return; }
+    vk.addEventListener("geometrychange", onGeo);
+    setTimeout(() => { if (!vkOn) { try { vk.overlaysContent = false; } catch {} vk.removeEventListener("geometrychange", onGeo); fit(); } }, 1000);
+  }
+  if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", () => { scrollTo(0, 0); fit(); }); }
   addEventListener("resize", fit);
   const open = () => {
     if (!touch) return;
+    probeVk();
     clearTimeout(timer);
     timer = setTimeout(() => {
-      if (document.activeElement !== inp) return;
+      if (document.activeElement !== inp || vkOn) return;
       guess = full - (vv ? vv.height : innerHeight) <= 120;
       fit();
-    }, 350);
+    }, 250);
   };
   inp.addEventListener("focus", open);
   inp.addEventListener("click", open);
-  inp.addEventListener("blur", () => { clearTimeout(timer); timer = setTimeout(() => { if (document.activeElement !== inp) { guess = false; fit(); } }, 150); });
+  inp.addEventListener("blur", () => { clearTimeout(timer); timer = setTimeout(() => { if (document.activeElement !== inp) { guess = false; if (vkOn) setH("100%", 0); else fit(); } }, 60); });
+  /* если клавиатуру смахнули, а страница об этом не узнала: любое касание ниже поля ввода возвращает его вниз */
+  document.addEventListener("touchstart", e => {
+    if (!guess || vkOn) return;
+    const t = e.touches[0];
+    if (t && t.clientY > app.getBoundingClientRect().bottom - 2) inp.blur();
+  }, {passive: true, capture: true});
   /* тап по переписке убирает клавиатуру и возвращает поле вниз */
-  $("#msgs").addEventListener("click", () => inp.blur());
+  msgs.addEventListener("click", () => inp.blur());
   ["#micBtn", "#giftBtn2"].forEach(s => $(s).addEventListener("click", () => inp.blur()));
 })();
 
@@ -4860,6 +5124,7 @@ function openPeerProfile() {
     const st = mk("div", "pps ppx");
     if (u.kind) st.textContent = $("#hStat").textContent; else { const [t, on] = seenText(u.id); st.textContent = t; if (on) st.classList.add("on"); }
     c.append(a, nm, st);
+    if (!u.kind) { c.classList.add("prhead"); decorateProfile(u, c, a); }
     const acts = mk("div", "acts ppx");
     const ab = (ic, t, f) => { const b = mk("button"); b.append(mk("span", "ic", ic), t); b.onclick = f; return b; };
     acts.append(ab("💬", "Чат", closeP));
@@ -4900,10 +5165,404 @@ function openPeerProfile() {
 }
 $("#hAva").onclick = $("#head .info").onclick = openPeerProfile;
 
+/* ===================== Магазин рамок ===================== */
+function openShop() {
+  openPage("Магазин", body => {
+    const bal = mk("div", "shopbal"), grid = mk("div", "shopgrid");
+    body.append(bal, grid, mk("p", "hint", "Рамка показывается у вашей аватарки всем. Сам магазин видите только вы."));
+    const paint = () => {
+      bal.textContent = "Баланс: " + starsOf(me).toLocaleString("ru-RU") + " ★";
+      grid.replaceChildren();
+      FRAMES.forEach(f => {
+        const own = ownedFrames(me).includes(f.id), on = me.frame === f.id;
+        const card = mk("div", "shopcard");
+        const btn = mk("button", "btn" + (on ? " red" : ""), on ? "Снять" : own ? "Надеть" : "Купить · " + f.price + " ★");
+        btn.onclick = () => {
+          if (on) patchMe(u => { u.frame = null; });
+          else if (own) patchMe(u => { u.frame = f.id; });
+          else {
+            if (starsOf(me) < f.price) return toast("Не хватает звёзд");
+            patchMe(u => { u.stars = starsOf(u) - f.price; u.frames = [...ownedFrames(u), f.id]; u.frame = f.id; });
+            toast("Куплено: " + f.name);
+          }
+          renderMe(); renderList(); updateHead(); paint();
+        };
+        card.append(ava({...me, frame: f.id, self: false}), mk("b", "", f.name), mk("small", "", f.sub), btn);
+        grid.append(card);
+      });
+    };
+    paint();
+  });
+}
+$("#prShop").onclick = openShop;
+
+/* ===================== Фон и видео-аватарка профиля ===================== */
+const MEDIA_RE = /^data:(image|video)\/[\w.+\-]+;base64,[A-Za-z0-9+\/=]+$/;
+const mediaCache = new Map(), vidNodes = new Map();
+const mediaKey = (id, kind) => "media:" + id + ":" + kind;
+const mediaFb = () => !!(FB_ON && fb.uid && net.up);
+async function mediaGet(id, kind, t) {
+  const ck = id + ":" + kind + ":" + (t || 0);
+  if (mediaCache.has(ck)) return mediaCache.get(ck);
+  let v = null;
+  try {
+    if (mediaFb()) v = (await fbRef("userMedia/" + id + "/" + kind).get()).val();
+    else v = mem[mediaKey(id, kind)] || localStorage.getItem(mediaKey(id, kind));
+  } catch { v = null; }
+  if (typeof v !== "string" || !MEDIA_RE.test(v)) v = null;
+  mediaCache.set(ck, v);
+  return v;
+}
+async function mediaSet(id, kind, data) {
+  if (mediaFb()) { const r = fbRef("userMedia/" + id + "/" + kind); await (data ? r.set(data) : r.remove()); return; }
+  delete mem[mediaKey(id, kind)];
+  try { data ? localStorage.setItem(mediaKey(id, kind), data) : localStorage.removeItem(mediaKey(id, kind)); }
+  catch { if (data) mem[mediaKey(id, kind)] = data; }
+}
+function vidNode(id, kind, t, data) {
+  const k = id + ":" + kind, c = vidNodes.get(k);
+  if (c && c.t === t && c.data === data) return c.node;
+  if (c) { try { c.node.pause(); c.node.removeAttribute("src"); c.node.load(); } catch {} c.node.remove(); }
+  const v = document.createElement("video");
+  v.src = data; v.loop = true; v.muted = true; v.autoplay = true; v.playsInline = true;
+  v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+  v.className = kind === "av" ? "avv" : "bgv";
+  vidNodes.set(k, {t, data, node: v});
+  return v;
+}
+function toggleSound(v) {
+  const turnOn = v.muted;
+  vidNodes.forEach(c => { c.node.muted = true; });
+  if (turnOn) { v.muted = false; v.volume = 1; v.play().catch(() => {}); }
+  toast(turnOn ? "Звук включён" : "Звук выключен");
+}
+function avCover(head) {
+  let c = head.querySelector(":scope>.avcov");
+  if (!c) {
+    c = mk("div", "avcov");
+    head.prepend(c);
+    const b = mk("button", "avsnd");
+    b.type = "button";
+    head.append(b);
+    b.onclick = e => {
+      e.stopPropagation();
+      const v = head._vn && head._vn();
+      if (!v) return;
+      v.muted = !v.muted;
+      if (!v.muted) { v.volume = 1; v.play().catch(() => {}); }
+      paintSnd(head);
+    };
+  }
+  return c;
+}
+function paintSnd(head) {
+  const b = head.querySelector(":scope>.avsnd");
+  if (!b) return;
+  const v = head._vn && head._vn(), on = !!v && !v.muted;
+  b.style.display = v ? "" : "none";
+  b.innerHTML = svg(ICO[on ? "🔊" : "🔈"]);
+  b.append(" " + (on ? "Выключить звук" : "Включить звук"));
+}
+function setAvExpand(u, head, on) {
+  const cov = avCover(head), vn = head._vn && head._vn();
+  head.classList.toggle("exp", on);
+  if (on) {
+    cov.style.backgroundImage = u.photo ? 'url("' + u.photo + '")' : "";
+    if (vn) { vn.className = "bgv"; vn.muted = true; cov.replaceChildren(vn); vn.play().catch(() => {}); }
+  } else if (vn && head._av) { vn.className = "avv"; vn.muted = true; head._av.append(vn); }
+  paintSnd(head);
+}
+function decorateProfile(u, head, avaEl) {
+  if (!u || u.kind) return;
+  const hidePhoto = me && u.id !== me.id && u.priv && u.priv.photo === "none";
+  if (avaEl && head && !hidePhoto && (u.photo || u.avKind === "video")) {
+    head._av = avaEl; head._u = u;
+    head._vn = () => { const c = vidNodes.get(u.id + ":av"); return c && c.node; };
+    avaEl.classList.add("hasvid");
+    avaEl.onclick = e => { e.stopPropagation(); setAvExpand(head._u, head, !head.classList.contains("exp")); };
+    if (!head._clk) {
+      head._clk = 1;
+      head.addEventListener("click", e => { if (head.classList.contains("exp") && !e.target.closest("button")) setAvExpand(head._u, head, false); });
+    }
+  }
+  if (avaEl && u.avKind === "video" && !hidePhoto) {
+    mediaGet(u.id, "av", u.avT).then(data => {
+      if (!data || !avaEl.isConnected) return;
+      const v = vidNode(u.id, head ? "av" : "avs", u.avT, data);
+      if (head && head.classList.contains("exp")) { v.className = "bgv"; avCover(head).replaceChildren(v); paintSnd(head); }
+      else { v.className = "avv"; avaEl.append(v); avaEl.classList.add("hasvid"); }
+      v.play().catch(() => {});
+    });
+  }
+  if (!head) return;
+  const sig = u.bgKind ? u.bgKind + ":" + u.bgT : "";
+  if (!sig) { const o = head.querySelector(".prbg"); if (o) o.remove(); head.classList.remove("hascover"); delete head.dataset.sig; return; }
+  if (head.dataset.sig === sig && head.querySelector(".prbg")) return;
+  head.dataset.sig = sig;
+  mediaGet(u.id, "bg", u.bgT).then(data => {
+    if (!data || !head.isConnected || head.dataset.sig !== sig) return;
+    const o = head.querySelector(".prbg"); if (o) o.remove();
+    const bg = mk("div", "prbg");
+    if (u.bgKind === "video") {
+      const v = vidNode(u.id, "bg", u.bgT, data);
+      bg.append(v); bg.onclick = () => toggleSound(v);
+      v.play().catch(() => {});
+    } else bg.style.backgroundImage = 'url("' + data + '")';
+    head.prepend(bg); head.classList.add("hascover");
+  });
+}
+
+const readDataUrl = blob => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = () => no(f.error); f.readAsDataURL(blob); });
+function photoToData(file, maxSide, q) {
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, maxSide / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", q));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error("Не удалось открыть фото")); };
+    img.src = url;
+  });
+}
+/* ---------- Обрезка как в Telegram: двигаем и увеличиваем, круг всегда заполнен ---------- */
+function openCropper(file) {
+  return new Promise(resolve => {
+    const isV = file.type.startsWith("video/");
+    if (!isV && !file.type.startsWith("image/")) { toast("Выберите фото или видео"); return resolve(null); }
+    const url = URL.createObjectURL(file);
+    const o = mk("div", "cropper"), stage = mk("div", "crstage"), mask = mk("div", "crmask"), bar = mk("div", "crbar");
+    const el = isV ? document.createElement("video") : new Image();
+    el.className = "crmedia";
+    if (isV) { el.muted = true; el.loop = true; el.autoplay = true; el.playsInline = true; el.setAttribute("playsinline", ""); }
+    const no = mk("button", "", "✕"), ok = mk("button", "go", "✓"), hint = mk("div", "crh", "Перетащите и увеличьте, чтобы выбрать область");
+    no.type = ok.type = "button";
+    bar.append(no, hint, ok);
+    stage.append(el, mask);
+    o.append(stage, bar);
+    document.body.append(o);
+    let nw = 0, nh = 0, k = 1, kmin = 1, tx = 0, ty = 0, S = 0, vx = 0, vy = 0;
+    const fin = v => { URL.revokeObjectURL(url); window.removeEventListener("resize", relayout); o.remove(); resolve(v); };
+    const apply = () => { el.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + k + ")"; };
+    const clamp = () => {
+      k = Math.max(kmin, Math.min(kmin * 8, k));
+      tx = Math.min(vx, Math.max(vx + S - nw * k, tx));
+      ty = Math.min(vy, Math.max(vy + S - nh * k, ty));
+    };
+    const layout = () => {
+      const r = stage.getBoundingClientRect();
+      S = Math.floor(Math.min(r.width - 32, r.height - 32, 440));
+      vx = (r.width - S) / 2; vy = (r.height - S) / 2;
+      Object.assign(mask.style, {left: vx + "px", top: vy + "px", width: S + "px", height: S + "px"});
+      kmin = Math.max(S / nw, S / nh);
+    };
+    function relayout() { if (!nw) return; const c = k / kmin; layout(); k = kmin * c; clamp(); apply(); }
+    window.addEventListener("resize", relayout);
+    const start = () => {
+      nw = isV ? el.videoWidth : el.naturalWidth;
+      nh = isV ? el.videoHeight : el.naturalHeight;
+      if (!nw || !nh) { toast("Не удалось открыть файл"); return fin(null); }
+      el.style.width = nw + "px"; el.style.height = nh + "px";
+      layout(); k = kmin;
+      tx = vx + (S - nw * k) / 2; ty = vy + (S - nh * k) / 2;
+      clamp(); apply();
+      if (isV) el.play().catch(() => {});
+    };
+    el.onerror = () => { toast("Не удалось открыть файл"); fin(null); };
+    if (isV) el.onloadedmetadata = start; else el.onload = start;
+    el.src = url;
+    const ptrs = new Map();
+    const zoomAt = (cx, cy, nk) => {
+      nk = Math.max(kmin, Math.min(kmin * 8, nk));
+      tx = cx - (cx - tx) * nk / k; ty = cy - (cy - ty) * nk / k; k = nk;
+      clamp(); apply();
+    };
+    stage.addEventListener("pointerdown", e => { try { stage.setPointerCapture(e.pointerId); } catch {} ptrs.set(e.pointerId, [e.clientX, e.clientY]); });
+    stage.addEventListener("pointermove", e => {
+      if (!ptrs.has(e.pointerId) || !nw) return;
+      const old = [...ptrs.values()].map(p => p.slice()), r = stage.getBoundingClientRect();
+      ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+      const cur = [...ptrs.values()];
+      if (cur.length === 1) { tx += cur[0][0] - old[0][0]; ty += cur[0][1] - old[0][1]; clamp(); apply(); return; }
+      const d0 = Math.hypot(old[0][0] - old[1][0], old[0][1] - old[1][1]), d1 = Math.hypot(cur[0][0] - cur[1][0], cur[0][1] - cur[1][1]);
+      const c0x = (old[0][0] + old[1][0]) / 2, c0y = (old[0][1] + old[1][1]) / 2, c1x = (cur[0][0] + cur[1][0]) / 2, c1y = (cur[0][1] + cur[1][1]) / 2;
+      tx += c1x - c0x; ty += c1y - c0y;
+      if (d0 > 0) zoomAt(c1x - r.left, c1y - r.top, k * d1 / d0); else { clamp(); apply(); }
+    });
+    const up = e => ptrs.delete(e.pointerId);
+    stage.addEventListener("pointerup", up);
+    stage.addEventListener("pointercancel", up);
+    stage.addEventListener("wheel", e => {
+      e.preventDefault();
+      const r = stage.getBoundingClientRect();
+      zoomAt(e.clientX - r.left, e.clientY - r.top, k * (e.deltaY < 0 ? 1.1 : 1 / 1.1));
+    }, {passive: false});
+    no.onclick = () => fin(null);
+    ok.onclick = () => {
+      if (!nw) return;
+      const sw = S / k, sx = (vx - tx) / k, sy = (vy - ty) / k;
+      if (!isV) {
+        const c = document.createElement("canvas");
+        c.width = c.height = 320;
+        c.getContext("2d").drawImage(el, sx, sy, sw, sw, 0, 0, 320, 320);
+        return fin({data: c.toDataURL("image/jpeg", 0.86)});
+      }
+      fin({crop: {sx, sy, sw, sh: sw}});
+    };
+  });
+}
+
+/* Видео сжимается на устройстве (WebM), звук сохраняется. Длину не ограничиваем: качество подбирается под длительность */
+async function prepVideo(file, W, H, opts = {}) {
+  const {crop, onProg} = opts;
+  const url = URL.createObjectURL(file), v = document.createElement("video");
+  v.playsInline = true; v.preload = "auto"; v.src = url;
+  const finish = () => { try { v.pause(); } catch {} URL.revokeObjectURL(url); v.removeAttribute("src"); try { v.load(); } catch {} };
+  const seek = t => new Promise(ok => { v.onseeked = ok; v.currentTime = t; setTimeout(ok, 1500); });
+  try {
+    await new Promise((ok, no) => { v.onloadedmetadata = ok; v.onerror = () => no(new Error("Не удалось открыть видео")); });
+    const vw = v.videoWidth, vh = v.videoHeight;
+    if (!vw || !vh) throw new Error("Не удалось открыть видео");
+    const dur = isFinite(v.duration) && v.duration > 0 ? v.duration : 10;
+    const vbps = Math.round(Math.max(250000, Math.min(1500000, 56e6 / dur)));
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const g = cv.getContext("2d"), sc = Math.max(W / vw, H / vh), dw = vw * sc, dh = vh * sc, dx = (W - dw) / 2, dy = (H - dh) / 2;
+    const draw = () => { if (crop) g.drawImage(v, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, W, H); else g.drawImage(v, dx, dy, dw, dh); };
+    /* превью берём из нескольких кадров и оставляем самый светлый, чтобы не получить чёрный квадрат */
+    const pc = document.createElement("canvas"); pc.width = pc.height = 320;
+    const tc = document.createElement("canvas"); tc.width = tc.height = 16;
+    let poster = "", best = -1;
+    const snap = () => {
+      const side = Math.min(W, H);
+      pc.getContext("2d").drawImage(cv, (W - side) / 2, (H - side) / 2, side, side, 0, 0, 320, 320);
+      const tg = tc.getContext("2d");
+      tg.drawImage(pc, 0, 0, 16, 16);
+      const px = tg.getImageData(0, 0, 16, 16).data;
+      let s = 0; for (let i = 0; i < px.length; i += 4) s += px[i] + px[i + 1] + px[i + 2];
+      const lum = s / 768;
+      if (lum > best + 2) { best = lum; poster = pc.toDataURL("image/jpeg", 0.78); }
+    };
+    await seek(Math.min(0.5, dur / 2));
+    await sleep(200);
+    draw(); snap();
+    try {
+      if (!window.MediaRecorder || !cv.captureStream) throw new Error("NOREC");
+      const mime = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(t => MediaRecorder.isTypeSupported(t));
+      if (!mime) throw new Error("NOREC");
+      let atracks = [];
+      const ac = getCtx();
+      if (ac.state !== "running") { try { await Promise.race([ac.resume(), new Promise(r => setTimeout(r, 500))]); } catch {} }
+      if (ac.state === "running") {
+        try { const sn = ac.createMediaElementSource(v), ds = ac.createMediaStreamDestination(); sn.connect(ds); atracks = ds.stream.getAudioTracks(); } catch {}
+      }
+      const stream = new MediaStream([...cv.captureStream(24).getVideoTracks(), ...atracks]);
+      const mr = new MediaRecorder(stream, {mimeType: mime, videoBitsPerSecond: vbps, audioBitsPerSecond: 32000});
+      const chunks = []; mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+      const fin = new Promise(ok => { mr.onstop = ok; });
+      await seek(0);
+      v.muted = !atracks.length;
+      const lim = dur;
+      mr.start(500);
+      try { await v.play(); } catch { v.muted = true; await v.play(); }
+      let lastP = -1;
+      const snaps = [0.4, 1.2, 2.5, 4];
+      const stop = () => { clearInterval(iv); clearTimeout(guard); if (mr.state !== "inactive") mr.stop(); };
+      const iv = setInterval(() => {
+        draw();
+        if (snaps.length && v.currentTime >= snaps[0]) { snaps.shift(); snap(); }
+        const pr = Math.min(1, v.currentTime / lim), pp = Math.floor(pr * 20);
+        if (pp !== lastP) { lastP = pp; onProg && onProg(pr); }
+        if (v.currentTime >= lim - 0.05 || v.ended) stop();
+      }, 40);
+      const guard = setTimeout(stop, dur * 2000 + 10000);
+      v.onended = stop;
+      await fin;
+      const data = await readDataUrl(new Blob(chunks, {type: "video/webm"}));
+      if (data.length < 24) throw new Error("NOREC");
+      if (!poster) snap();
+      return {data, poster};
+    } catch (e) {
+      if (e && e.message !== "NOREC") console.warn(e);
+      if (file.size <= 10 * 1024 * 1024) return {data: await readDataUrl(file), poster};
+      throw new Error("На этом устройстве видео не удалось обработать");
+    }
+  } finally { finish(); }
+}
+
+let mediaBusy = false;
+async function setProfileMedia(kind, file) {
+  if (mediaBusy || !file) return;
+  const isVid = file.type.startsWith("video/");
+  if (!isVid && !file.type.startsWith("image/")) return toast("Выберите фото или видео");
+  let crop = null, photo = null;
+  if (kind === "av") { const c = await openCropper(file); if (!c) return; crop = c.crop; photo = c.data; }
+  mediaBusy = true;
+  toast("Обрабатываем…");
+  const prog = p => toast("Обработка видео… " + Math.round(p * 100) + "%");
+  try {
+    const t = Date.now();
+    if (kind === "av") {
+      if (!isVid) {
+        patchMe(u => { u.photo = photo; u.avKind = null; u.avT = null; });
+        mediaSet(me.id, "av", null).catch(() => {});
+      } else {
+        const {data, poster} = await prepVideo(file, 480, 480, {crop, onProg: prog});
+        await mediaSet(me.id, "av", data);
+        patchMe(u => { u.photo = poster; u.avKind = "video"; u.avT = t; });
+      }
+    } else if (!isVid) {
+      const data = await photoToData(file, 1600, 0.8);
+      await mediaSet(me.id, "bg", data);
+      patchMe(u => { u.bgKind = "photo"; u.bgT = t; });
+    } else {
+      const {data} = await prepVideo(file, 540, 405, {onProg: prog});
+      await mediaSet(me.id, "bg", data);
+      patchMe(u => { u.bgKind = "video"; u.bgT = t; });
+    }
+    renderMe(); renderList(); updateHead();
+    savedAnim(kind === "av" ? "Аватарка обновлена" : "Фон обновлён");
+  } catch (e) {
+    if (e && e.code) fbFail(e); else toast((e && e.message) || "Не удалось загрузить");
+  } finally { mediaBusy = false; }
+}
+function profMenu() {
+  const head = $("#prHead"), old = head.querySelector(".pmenu");
+  if (old) return old.remove();
+  const m = mk("div", "pmenu");
+  const it = (t, f) => { const b = mk("button", "", t); b.onclick = e => { e.stopPropagation(); m.remove(); f(); }; m.append(b); };
+  const pick = kind => { const f = $("#prFile"); f.dataset.kind = kind; f.value = ""; f.click(); };
+  it("🖼 Фон: фото или видео", () => pick("bg"));
+  it("🎞 Аватарка: фото или видео", () => pick("av"));
+  if (me.bgKind) it("✕ Убрать фон", async () => { try { await mediaSet(me.id, "bg", null); } catch {} patchMe(u => { u.bgKind = null; u.bgT = null; }); renderMe(); savedAnim("Фон убран"); });
+  if (me.avKind) it("✕ Убрать видео из аватарки", async () => { try { await mediaSet(me.id, "av", null); } catch {} patchMe(u => { u.avKind = null; u.avT = null; }); renderMe(); renderList(); savedAnim("Видео убрано"); });
+  head.append(m);
+  setTimeout(() => document.addEventListener("click", function once(e) { if (!m.contains(e.target)) { m.remove(); } document.removeEventListener("click", once); }), 0);
+}
+$("#prMore").onclick = e => { e.stopPropagation(); profMenu(); };
+$("#prFile").onchange = e => { const f = e.target.files[0], k = e.target.dataset.kind; e.target.value = ""; if (f) setProfileMedia(k, f); };
+
 /* ===================== Звонки (WebRTC, сигналы через базу) ===================== */
 const CALL = {};
 let callW = false;
-const ICE = {iceServers: [{urls: "stun:stun.l.google.com:19302"}, {urls: "stun:stun1.l.google.com:19302"},
+const MIC = {audio: {channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true}};
+/* Opus: коррекция потерь пакетов и стабильный битрейт, чтобы голос в звонке не «рассыпался» */
+function tuneSdp(sdp) {
+  const m = /a=rtpmap:(\d+) opus\/48000\/2/.exec(sdp);
+  if (!m) return sdp;
+  const pt = m[1], line = new RegExp("a=fmtp:" + pt + " ([^\\r\\n]*)");
+  const add = "minptime=10;useinbandfec=1;stereo=0;sprop-stereo=0;maxaveragebitrate=48000;cbr=0";
+  if (line.test(sdp)) return sdp.replace(line, (all, q) => "a=fmtp:" + pt + " " + q.split(";").filter(x => x && !/^(minptime|useinbandfec|stereo|sprop-stereo|maxaveragebitrate|cbr)=/.test(x.trim())).concat(add).join(";"));
+  return sdp.replace(m[0], m[0] + "\r\na=fmtp:" + pt + " " + add);
+}
+/* Кандидаты, пришедшие раньше описания собеседника, ждут в очереди (раньше они терялись) */
+function addCand(c) {
+  if (!CALL.pc || !c) return;
+  if (CALL.pc.remoteDescription) CALL.pc.addIceCandidate(c).catch(() => {});
+  else (CALL.pend = CALL.pend || []).push(c);
+}
+function flushCand() { const q = CALL.pend || []; CALL.pend = []; q.forEach(addCand); }
+const ICE = {iceCandidatePoolSize: 4, iceServers: [{urls: "stun:stun.l.google.com:19302"}, {urls: "stun:stun1.l.google.com:19302"},
   {urls: ["turn:openrelay.metered.ca:80", "turn:openrelay.metered.ca:443?transport=tcp", "turns:openrelay.metered.ca:443"], username: "openrelayproject", credential: "openrelayproject"}]};
 function ringStop() { clearInterval(CALL.ring); CALL.ring = null; }
 function ringStart(out) {
@@ -4951,12 +5610,13 @@ function mkPc(otherId) {
   pc.onconnectionstatechange = () => {
     if (pc.connectionState === "connected") {
       CALL.connected = true; ringStop(); clearTimeout(CALL.to); CALL.t0 = Date.now();
+      pc.getSenders().forEach(sn => { try { const q = sn.getParameters(); if (!q.encodings || !q.encodings.length) q.encodings = [{}]; q.encodings[0].maxBitrate = 64000; q.encodings[0].priority = "high"; sn.setParameters(q).catch(() => {}); } catch {} });
       CALL.tm = setInterval(() => { $("#cSt").textContent = mmss((Date.now() - CALL.t0) / 1000); }, 500);
     } else if (pc.connectionState === "failed") callEnd(true, "Не удалось соединиться");
   };
   return pc;
 }
-const candIn = () => cOn(fbRef("calls/" + CALL.cid + "/c_" + me.id), "child_added", s => { CALL.pc && CALL.pc.addIceCandidate(s.val()).catch(() => {}); });
+const candIn = () => cOn(fbRef("calls/" + CALL.cid + "/c_" + me.id), "child_added", s => addCand(s.val()));
 const endIn = () => cOn(fbRef("calls/" + CALL.cid + "/state"), "value", s => { if (s.val() === "ended") callEnd(false, "Звонок завершён"); });
 async function callStart(u) {
   if (!u || u.kind || u.self) return;
@@ -4964,18 +5624,18 @@ async function callStart(u) {
   if (CALL.cid) return;
   const dm = denyMsg(u, false); if (dm) return toast(dm);
   if (!navigator.mediaDevices?.getUserMedia || !window.RTCPeerConnection) return toast("Звонки недоступны на этом устройстве");
-  try { CALL.stream = await navigator.mediaDevices.getUserMedia({audio: true}); } catch { return toast("Разрешите доступ к микрофону"); }
+  try { CALL.stream = await navigator.mediaDevices.getUserMedia(MIC); } catch { return toast("Разрешите доступ к микрофону"); }
   CALL.offs = []; CALL.cid = cidOf(me.id, u.id); CALL.peerId = u.id; CALL.role = "out";
   callShow(u, "Вызов…"); ringStart(true);
   try {
-    const pc = mkPc(u.id), of = await pc.createOffer();
+    const pc = mkPc(u.id), of0 = await pc.createOffer(), of = {type: of0.type, sdp: tuneSdp(of0.sdp)};
     await pc.setLocalDescription(of);
     await fbRef("calls/" + CALL.cid).set({from: me.id, to: u.id, offer: {type: of.type, sdp: of.sdp}, state: "ring", ts: Date.now()});
     await fbRef("callInbox/" + u.id).set({cid: CALL.cid, from: me.id, ts: Date.now()});
   } catch (e) { callEnd(false); return fbFail(e); }
   cOn(fbRef("calls/" + CALL.cid + "/answer"), "value", async s => {
     const an = s.val();
-    if (an && CALL.pc && !CALL.pc.remoteDescription) { ringStop(); $("#cSt").textContent = "Соединение…"; try { await CALL.pc.setRemoteDescription(an); } catch {} }
+    if (an && CALL.pc && !CALL.pc.remoteDescription) { ringStop(); $("#cSt").textContent = "Соединение…"; try { await CALL.pc.setRemoteDescription(an); flushCand(); } catch {} }
   });
   endIn(); candIn();
   CALL.to = setTimeout(() => { if (!CALL.connected) callEnd(true, "Нет ответа"); }, 45000);
@@ -4983,11 +5643,11 @@ async function callStart(u) {
 async function callAccept() {
   const cid = CALL.cid, from = CALL.peerId;
   ringStop(); $("#cOk").classList.add("hidden"); $("#cSt").textContent = "Соединение…";
-  try { CALL.stream = await navigator.mediaDevices.getUserMedia({audio: true}); } catch { callEnd(true); return toast("Разрешите доступ к микрофону"); }
+  try { CALL.stream = await navigator.mediaDevices.getUserMedia(MIC); } catch { callEnd(true); return toast("Разрешите доступ к микрофону"); }
   try {
     const c = (await fbRef("calls/" + cid).once("value")).val(), pc = mkPc(from);
-    await pc.setRemoteDescription(c.offer);
-    const an = await pc.createAnswer(); await pc.setLocalDescription(an);
+    await pc.setRemoteDescription(c.offer); flushCand();
+    const an0 = await pc.createAnswer(), an = {type: an0.type, sdp: tuneSdp(an0.sdp)}; await pc.setLocalDescription(an);
     await fbRef("calls/" + cid).update({answer: {type: an.type, sdp: an.sdp}, state: "active"});
     candIn();
     CALL.to = setTimeout(() => { if (!CALL.connected) callEnd(true, "Не удалось соединиться"); }, 30000);
@@ -5018,8 +5678,8 @@ Object.assign(GANIM, {"❄️":"spin","🎄":"twinkle","⛄":"wiggle","🎅":"bo
 /* ===================== Новогодний вид ===================== */
 function nyTick() {
   const n = new Date(), bar = $("#nyBar"), d = Math.ceil((new Date(n.getFullYear() + 1, 0, 1) - n) / 864e5);
-  if (n.getMonth() === 0 && n.getDate() <= 10) bar.textContent = "🎆 С Новым годом! Счастья и тепла!";
-  else if (n.getMonth() === 11) bar.textContent = "🎄 До Нового года: " + plural(d, ["день", "дня", "дней"]);
+  if (n.getMonth() === 0 && n.getDate() <= 10) bar.innerHTML = svg(ICO["❄"]) + " С Новым годом! Счастья и тепла!";
+  else if (n.getMonth() === 11) bar.innerHTML = svg(ICO["❄"]) + " До Нового года: " + plural(d, ["день", "дня", "дней"]);
   else return bar.classList.add("hidden");
   bar.classList.remove("hidden");
 }
@@ -5079,6 +5739,33 @@ function splashHide() {
 }
 setTimeout(splashHide, 7000);
 Promise.resolve().then(boot).catch(console.warn).finally(splashHide);
+</script>
+<script>
+(function(){
+  try{ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){}); }catch(e){}
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  if(standalone) return;
+  var dismissed=false; try{ dismissed = localStorage.getItem('gg_install_hide')==='1'; }catch(e){}
+  if(dismissed) return;
+  var deferred=null;
+  function bar(text, btnText, onClick){
+    var b=document.createElement('div');
+    b.style.cssText='position:fixed;left:12px;right:12px;bottom:14px;z-index:2147483000;display:flex;align-items:center;gap:10px;background:#17212b;color:#fff;border:1px solid #2b5278;border-radius:14px;padding:10px 12px;font:14px system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';
+    var s=document.createElement('span'); s.style.flex='1'; s.textContent=text; b.appendChild(s);
+    if(btnText){ var i=document.createElement('button'); i.textContent=btnText; i.style.cssText='background:#5b6cf5;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:14px'; i.onclick=function(){ onClick(); b.remove(); }; b.appendChild(i); }
+    var x=document.createElement('button'); x.textContent='\u2715'; x.style.cssText='background:none;border:0;color:#9aa;font-size:18px;padding:4px 6px';
+    x.onclick=function(){ try{localStorage.setItem('gg_install_hide','1');}catch(e){} b.remove(); };
+    b.appendChild(x); document.body.appendChild(b);
+  }
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); deferred=e;
+    bar('Установить GavnoGramm как приложение','Установить',function(){ deferred.prompt(); deferred=null; });
+  });
+  var ua=navigator.userAgent;
+  if(/iphone|ipad|ipod/i.test(ua)){
+    window.addEventListener('load',function(){ setTimeout(function(){ bar('Чтобы установить: нажмите «Поделиться» → «На экран Домой»'); },2500); });
+  }
+})();
 </script>
 </body>
 </html>
